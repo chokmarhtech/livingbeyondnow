@@ -5,6 +5,7 @@ import { ShopGridProduct } from "@/components/frontend/pages/shop/shop-grid";
 
 export const dynamic = "force-dynamic";
 
+
 export default async function Shop() {
   const payload = await getPayload({ config: configPromise });
 
@@ -27,12 +28,19 @@ export default async function Shop() {
       }
     }
 
+    let imageUrl = "";
+    if (product.heroImage && typeof product.heroImage === "object" && "url" in product.heroImage) {
+      imageUrl = product.heroImage.url || "";
+    }
+
     return {
       title: product.title,
       category: categoryTitle,
       subtitle: product.shortDescription || "",
       description: product.shortDescription || "",
       slug: product.slug || "",
+      price: product.price || 0,
+      image: imageUrl,
     };
   });
 
